@@ -1,5 +1,8 @@
 import time
 import requests
+import os
+
+debug = os.getenv("DEBUG", "False").lower() in ("true", "1", "t")
 
 def two_digit(string: str):
     """
@@ -24,6 +27,7 @@ def get_movies_list():
 
     #download the file
     response = requests.get(donwload_url)
+    if debug: print(f"seding requests")
     if response.status_code == 200:
         movie_list = response.json()
         print(f"Downloaded {len(movie_list)} movies from TMDB.")
@@ -32,20 +36,21 @@ def get_movies_list():
         print(f"Error: {response.status_code}")
         return None
     
+# def get_movies_list():
+#     """
+#     Function to get a list of movies.
+#     This is a placeholder function and should be implemented as needed.
+#     """
+#     # Placeholder for movie list retrieval logic
+#     return []
+#     movies = get_movies_list()
+#     if movies:
+#         print(f"Retrieved {len(movies)} movies.")
+#     else:
+#         print("Failed to retrieve movie list.")
 
 
-if __name__ == "__main__":import time
 
-    def get_movies_list():
-        """
-        Function to get a list of movies.
-        This is a placeholder function and should be implemented as needed.
-        """
-        # Placeholder for movie list retrieval logic
-        return []
-        movies = get_movies_list()
-        if movies:
-            print(f"Retrieved {len(movies)} movies.")
-        else:
-            print("Failed to retrieve movie list.")
+if __name__ == "__main__":
 
+    get_movies_list()
