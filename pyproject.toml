@@ -1,0 +1,12 @@
+[project]
+name = "myvibemet"
+version = "0.1.0"
+description = "Helper functions for MyVibeMet project"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "requests",
+    "numpy",
+    "pandas",
+    "openpyxl>=3.1.5",
+]
